@@ -38,6 +38,7 @@ export function Marquee() {
 export function Seal() {
   return (
     <svg className="seal" viewBox="0 0 120 120" aria-hidden="true">
+      <circle className="seal-bg" cx="60" cy="60" r="60" />
       <defs><path id="seal-circle" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0" /></defs>
       <text><textPath href="#seal-circle">GLOW &amp; GLAM · BEAUTY SALON · CONCORD CA · </textPath></text>
       <circle cx="60" cy="60" r="26" />

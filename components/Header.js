@@ -18,7 +18,10 @@ export default function Header({ showFa }) {
 
   useEffect(() => { setOpen(false); }, [path]);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      document.documentElement.toggleAttribute('data-past', window.scrollY > window.innerHeight * 0.6);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);

@@ -6,6 +6,15 @@ export const metadata = pageMeta('/',
   'Beauty Salon in Concord, CA | Glow & Glam',
   'Glow & Glam is a beauty salon in Concord, CA for eyebrow threading, facials, lashes, waxing, makeup and bridal beauty.');
 
+const reel = [
+  ['bridal-gold-jewelry-garden', 'Bride in red and gold jewelry among flower garlands'],
+  ['bride-mirror-reflection', 'Bride with styled hair and makeup looking in a mirror'],
+  ['bridal-pastel-veil', 'Bride in a soft pastel veil with rosy makeup'],
+  ['makeup-artist-at-work', 'Makeup artist applying foundation to a client'],
+  ['bridal-red-lehenga', 'Bride in a red and gold outfit with ornate jewelry'],
+  ['bridal-pearls-updo', 'Bride with an elegant updo and pearl necklace'],
+];
+
 const steps = [
   ['Choose', 'Pick the service you want from our menu.'],
   ['Select a time', 'See open times live and choose the one that suits you.'],
@@ -27,7 +36,7 @@ export default function Home() {
               <Link className="button gold" href="/book">Book an appointment</Link>
               <Link className="button outline" href="/bridal">Bridal makeup</Link>
             </p>
-            {promo && <p className="promo-pill rise"><span>Offer</span> {promo.headline}. {promo.detail}</p>}
+            {promo && <p className="promo-pill rise"><span>Offer</span> <b>{promo.headline}</b><i className="pill-detail">. {promo.detail}</i></p>}
           </div>
           <div className="hero-art" aria-hidden="false">
             <figure className="photo arch a1"><img src="/images/bride-veil-eye-makeup.webp" width="1300" height="1300" alt="Close-up of a bride's defined brows and lashes behind a soft veil" fetchPriority="high" /></figure>
@@ -39,10 +48,16 @@ export default function Home() {
 
       <Marquee />
 
+      <ul className="facts">
+        <li data-reveal><b>7</b><span>days a week</span></li>
+        <li data-reveal style={{ '--d': '100ms' }}><b>10</b><span>services</span></li>
+        <li data-reveal style={{ '--d': '200ms' }}><b>Online</b><span>booking</span></li>
+      </ul>
+
       <section>
         <Eyebrow>What we do</Eyebrow>
         <h2 data-reveal>Our services</h2>
-        <div className="grid">
+        <div className="grid swipe">
           {services.map((g, i) => (
             <div className="card" key={g.group} data-reveal style={{ '--d': `${i * 120}ms` }}>
               <Photo name={g.photo[0]} alt={g.photo[1]} reveal="" />
@@ -53,6 +68,15 @@ export default function Home() {
         </div>
         <p data-reveal><Link className="arrow-link" href="/services">See all services</Link></p>
       </section>
+
+      <section className="reel-section">
+        <Eyebrow>Looks we love</Eyebrow>
+        <h2 data-reveal>Bridal, makeup and more</h2>
+      </section>
+      <div className="reel" data-reveal>
+        {reel.map(([name, alt]) => <Photo key={name} name={name} alt={alt} shape="tall" reveal="" className="reel-item" />)}
+      </div>
+      <p className="reel-link" data-reveal><Link className="arrow-link" href="/gallery">See the full gallery</Link></p>
 
       <div className="band sand">
         <section className="split">
